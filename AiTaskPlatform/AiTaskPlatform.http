@@ -1,0 +1,6 @@
+@AiTaskPlatform_HostAddress = http://localhost:5128
+
+GET {{AiTaskPlatform_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
