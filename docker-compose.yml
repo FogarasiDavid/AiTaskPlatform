@@ -1,0 +1,25 @@
+services:
+  api:
+    image: aitaskplatform-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5000:8080" 
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=db;Database=AiTaskPlatformDb;User Id=sa;Password=StrongPassword123!;TrustServerCertificate=True;
+      - Jwt__Key=EzEgyNagyonHosszuTitkosKulcsAmiLegalabb32KarakterHosszu!
+      - Jwt__Issuer=AiTaskPlatform
+      - Jwt__Audience=AiTaskPlatformUser
+      - OpenAi__ApiKey=${OPENAI_API_KEY} 
+    depends_on:
+      - db
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=StrongPassword123! 
+    ports:
+      - "1433:1433"
